@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Postulaciones SGVA</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#1c2630;--mut:#64748b;--pri:#39a900;--pri2:#2d8500;--bd:#dde3e9;--warn:#d97706;--bad:#dc2626;--blue:#2563eb;--or:#fc7323}
+@media(prefers-color-scheme:dark){:root{--bg:#10151a;--card:#1a2129;--tx:#e6ebf0;--mut:#94a3b8;--bd:#2a3440}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--pri);color:#fff;padding:10px 16px 8px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:17px}
+nav{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+nav button{background:rgba(255,255,255,.2);color:#fff;border:0;padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;font-size:14px}
+nav button.on{background:#fff;color:var(--pri2);font-weight:600}
+main{max-width:1000px;margin:0 auto;padding:14px}
+section{display:none}section.on{display:block}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mut);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+button.b,a.b{background:var(--pri);color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit;text-decoration:none;display:inline-block}
+button.s{background:transparent;color:var(--tx);border:1px solid var(--bd);padding:6px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+button.s.del{color:var(--bad)}
+a.s{display:inline-block;text-decoration:none;color:var(--tx);border:1px solid var(--bd);padding:6px 10px;border-radius:8px;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border:1px solid var(--bd);padding:4px 10px;border-radius:99px;cursor:pointer;font-size:13px;background:var(--bg)}
+.chip.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tm{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:#e8f5e0;color:#2d6a00;margin:2px 4px 2px 0}
+.tm.b{background:#eef2ff;color:#3730a3}.tm.x{background:#fff4e5;color:#9a5b00}
+@media(prefers-color-scheme:dark){.tm{background:#23361a;color:#a7e07c}.tm.b{background:#26294a;color:#b4b9ff}.tm.x{background:#3a2c14;color:#ffc680}}
+.day{margin:18px 0 8px;font-weight:700;font-size:15px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;border-bottom:2px solid var(--or);padding-bottom:4px}
+.day small{color:var(--mut);font-weight:400}
+.card{background:var(--card);border:1px solid var(--or);border-radius:12px;padding:12px;margin-bottom:10px}
+.card.postulado{border-color:var(--pri);border-width:2px}.card.respondio{border-color:var(--blue);border-width:2px}
+.card.descartado,.card.sinresp{opacity:.6}.card.vencida{border-style:dashed}
+.card.flash{box-shadow:0 0 0 3px var(--blue)}
+.card h3{margin:0 0 4px;font-size:16px;text-transform:uppercase}
+.meta{color:var(--mut);font-size:13px;margin-top:2px}
+.badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);margin-right:4px}
+.badge.w{color:var(--warn);border-color:var(--warn)}.badge.g{color:var(--pri2);border-color:var(--pri)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.stats{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0 10px}
+.stats b{color:var(--tx)}
+.ban{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--blue);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+.ban.sig{border-left-color:var(--pri)}
+details{margin-top:6px}summary{cursor:pointer;color:var(--blue);font-size:13px}
+pre{white-space:pre-wrap;font:inherit;margin:4px 0 0}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:8px;opacity:0;transition:.3s;pointer-events:none;z-index:9;max-width:90%}
+#toast.on{opacity:1}
+.empty{text-align:center;color:var(--mut);padding:30px}
+.msg{margin-top:10px;font-size:14px}.msg div{margin-top:4px}
+.mesh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:600;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid small{color:var(--mut);font-size:11px}
+.dia{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:8px;padding:6px 0;font:inherit;font-size:13px;cursor:pointer;position:relative}
+.dia.hoy{outline:2px solid var(--blue)}.dia.o{background:#ffe9d6;border-color:var(--or)}.dia.p{background:#dff3d0;border-color:var(--pri)}
+@media(prefers-color-scheme:dark){.dia.o{background:#4a2c14}.dia.p{background:#22381a}}
+.dia sup{font-size:10px;margin-left:1px}
+.bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin:3px 0}
+.bar i{display:block;height:100%;background:var(--pri)}
+.wk{border-left:4px solid var(--pri);padding-left:10px;margin:14px 0 6px;font-weight:700}
+.tp{padding:6px 0;border-bottom:1px solid var(--bd)}
+.tp label{display:flex;gap:8px;align-items:center;margin:0;color:var(--tx);font-size:15px}
+.tp input{width:auto}
+a.bm{display:inline-block;background:var(--pri);color:#fff;padding:8px 14px;border-radius:8px;text-decoration:none;cursor:grab}
+@media print{header,nav,.acts,#toast{display:none!important}section{display:none!important}section#estudio{display:block!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 Postulaciones SGVA — Etapa productiva</h1>
+  <nav id="nav">
+    <button data-t="cal" class="on">📅 Calendario</button>
+    <button data-t="ofertas">📋 Ofertas</button>
+    <button data-t="estudio">📚 Estudio</button>
+    <button data-t="importar">⬇️ Importar</button>
+    <button data-t="postular">✉️ Contactar</button>
+    <button data-t="ajustes">⚙️ Ajustes</button>
+  </nav>
+</header>
+<main>
+
+<!-- CALENDARIO -->
+<section id="cal" class="on">
+  <div id="banner"></div>
+  <div class="box" id="mes"></div>
+  <div id="agenda"></div>
+</section>
+
+<!-- OFERTAS -->
+<section id="ofertas">
+  <div class="acts" style="margin-top:0">
+    <select id="oOrd" style="width:auto">
+      <option value="cierre">Orden: fecha de cierre</option>
+      <option value="creacion">Orden: fecha de creación</option>
+      <option value="empresa">Orden: empresa (A-Z)</option>
+      <option value="ciudad">Orden: ciudad</option>
+    </select>
+    <button class="s" id="selTodo">Seleccionar visibles</button>
+    <button class="s" id="selNada">Quitar selección</button>
+    <button class="b" id="irPost">Contactar seleccionadas →</button>
+  </div>
+  <details class="box" id="detFiltros" style="margin-top:10px">
+    <summary>🔎 Filtros (departamento, ciudad, estado, buscar)</summary>
+    <div class="row">
+      <div><label>Departamento</label><select id="fDep"></select></div>
+      <div><label>Buscar</label><input id="fQ" placeholder="Empresa, perfil, funciones…"></div>
+      <div><label>Estado</label>
+        <select id="fEst"><option value="">Todos</option>
+          <option value="pendiente">Pendiente</option><option value="postulado">Postulado</option>
+          <option value="sinresp">Sin respuesta</option><option value="respondio">Me respondió</option>
+          <option value="descartado">Descartada</option></select></div>
+    </div>
+    <label>Ciudades (sin elegir = todas)</label>
+    <div class="chips" id="fCiu"></div>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="fCerr" checked style="width:auto"> Incluir las ya cerradas</label>
+  </details>
+  <div class="stats" id="stats"></div>
+  <div id="lista"></div>
+</section>
+
+<!-- ESTUDIO -->
+<section id="estudio">
+  <div class="box">
+    <h3 style="margin-top:0">📚 Guía de estudio</h3>
+    <p class="meta">La app lee el perfil y las funciones de cada oferta, detecta los temas que piden y arma un plan con los más repetidos primero.</p>
+    <div class="row">
+      <div><label>Ofertas a considerar</label>
+        <select id="eAlcance">
+          <option value="abiertas">Abiertas (sin las descartadas)</option>
+          <option value="postulado">A las que me postulé</option>
+          <option value="sel">Las que tengo seleccionadas</option>
+          <option value="todas">Todas</option>
+        </select></div>
+      <div><label>Semanas para estudiar</label><input type="number" id="eSem" min="1" max="12" value="4"></div>
+    </div>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="eBase" checked style="width:auto"> Incluir repaso base (lógica, HTML/CSS/JS, SQL, Git)</label>
+    <div class="acts"><button class="s" id="eCopia">Copiar plan</button><button class="s" id="eImp">Imprimir / PDF</button><button class="s" id="eReset">Reiniciar avance</button></div>
+  </div>
+  <div id="estBox"></div>
+</section>
+
+<!-- IMPORTAR -->
+<section id="importar">
+  <div class="box">
+    <h3 style="margin-top:0">🔖 Marcador para el computador (recomendado)</h3>
+    <p class="meta"><b>1)</b> Abre esta app desde su enlace final (GitHub Pages) y muestra la barra de favoritos en Chrome (Ctrl+Mayús+B).<br>
+    <b>2)</b> Arrastra este botón a la barra: <a id="bmk" class="bm" href="#" onclick="return false">Leer SGVA</a><br>
+    <span class="meta">Si no puedes arrastrarlo: toca “Copiar código”, crea un favorito nuevo y pega el código en el campo de la dirección.</span><br>
+    <b>3)</b> En el SGVA entra a “Buscar empresas”, elige departamento y ciudad y pulsa Buscar.<br>
+    <b>4)</b> Toca el favorito “Leer SGVA”. Abre solo cada oferta, pasa las páginas y al final te muestra “Abrir en la app”.</p>
+    <div class="acts"><button class="s" id="copiaBm">Copiar código del marcador</button></div>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Pegar texto o datos del marcador</h3>
+    <p class="meta">Sirve para los datos copiados del marcador y también para el texto de “Seleccionar todo” del SGVA (listado o detalle).</p>
+    <textarea id="pegado" style="min-height:120px" placeholder="Pega aquí…"></textarea>
+    <div class="acts"><button class="b" id="btnImp">Procesar</button><button class="s" id="btnVaciar">Vaciar</button></div>
+    <div class="msg" id="msg"></div>
+    <div id="cola"></div>
+  </div>
+  <details class="box" id="detForm">
+    <summary>Agregar o editar una oferta a mano</summary>
+    <form id="form">
+      <h3 id="formTit" style="margin-bottom:0">Nueva oferta</h3>
+      <input type="hidden" id="f_id">
+      <div class="row">
+        <div><label>Empresa *</label><input id="f_empresa" required></div>
+        <div><label>Departamento</label><select id="f_dep"></select></div>
+        <div><label>Ciudad</label><input id="f_ciudad" list="dlCiu"></div>
+        <div><label>Programa</label><input id="f_programa"></div>
+      </div>
+      <div class="row">
+        <div><label>Fecha de creación</label><input type="date" id="f_creacion"></div>
+        <div><label>Fecha de cierre</label><input type="date" id="f_cierre"></div>
+        <div><label>Aprendices requeridos</label><input type="number" min="0" id="f_vac"></div>
+        <div><label>Aprendices aplicados</label><input type="number" min="0" id="f_aplicados"></div>
+      </div>
+      <div class="row">
+        <div><label>Persona de contacto</label><input id="f_enc"></div>
+        <div><label>Correo</label><input id="f_correo"></div>
+        <div><label>Celular / WhatsApp</label><input id="f_cel" inputmode="tel"></div>
+        <div><label>Teléfono fijo</label><input id="f_fijo" inputmode="tel"></div>
+      </div>
+      <label>Dirección</label><input id="f_dir">
+      <label>Perfil</label><textarea id="f_perfil"></textarea>
+      <label>Funciones a desarrollar</label><textarea id="f_func"></textarea>
+      <label>Notas mías</label><textarea id="f_notas" style="min-height:50px"></textarea>
+      <datalist id="dlCiu"></datalist>
+      <div class="acts"><button class="b" type="submit">Guardar oferta</button>
+        <button class="s" type="button" id="btnLimpiar">Limpiar</button></div>
+    </form>
+  </details>
+</section>
+
+<!-- CONTACTAR -->
+<section id="postular">
+  <div class="box">
+    <h3 style="margin-top:0">Mensaje de postulación</h3>
+    <p class="meta">Marcadores: {nombre} {programa} {ficha} {celular} {link} {empresa} {encargado}.</p>
+    <label>Asunto</label><input id="pAsunto">
+    <label>Cuerpo</label><textarea id="pCuerpo" style="min-height:180px"></textarea>
+    <div class="acts"><button class="s" id="guardaPlant">Guardar plantilla</button></div>
+  </div>
+  <div class="box" id="postBox"></div>
+</section>
+
+<!-- AJUSTES -->
+<section id="ajustes">
+  <div class="box">
+    <h3 style="margin-top:0">Mi perfil (se usa en los mensajes)</h3>
+    <div class="row">
+      <div><label>Nombre completo</label><input id="u_nombre"></div>
+      <div><label>Programa</label><input id="u_programa"></div>
+      <div><label>Ficha</label><input id="u_ficha"></div>
+      <div><label>Celular</label><input id="u_celular"></div>
+      <div><label>Mi correo</label><input id="u_correo" type="email"></div>
+      <div><label>Link (GitHub / portafolio)</label><input id="u_link"></div>
+    </div>
+    <div class="acts"><button class="b" id="guardaPerfil">Guardar perfil</button></div>
+  </div>
+  <div class="box">
+    <h3 style="margin-top:0">Respaldo</h3>
+    <p class="meta">Todo se guarda en este navegador. Para pasar tus datos del computador al celular: descarga el respaldo aquí y súbelo en el otro aparato con “Importar respaldo”.</p>
+    <div class="acts">
+      <button class="b" id="expJson">Descargar respaldo (JSON)</button>
+      <button class="s" id="expCsv">Exportar CSV (Excel)</button>
+      <label class="s" style="margin:0;cursor:pointer;color:var(--tx)">Importar respaldo
+        <input type="file" id="impJson" accept=".json" hidden></label>
+      <button class="s del" id="borraTodo">Borrar todo</button>
+    </div>
+  </div>
+</section>
+</main>
+<div id="toast"></div>
+
+<!-- ===== LIBRERÍA: lectores y temas de estudio ===== -->
+<script id="lib">
+const DEPTS=["AMAZONAS","ANTIOQUIA","ARAUCA","ATLANTICO","BOGOTA D.C.","BOLIVAR","BOYACA","CALDAS","CAQUETA","CASANARE","CAUCA","CESAR","CHOCO","CORDOBA","CUNDINAMARCA","GUAINIA","GUAJIRA","GUAVIARE","HUILA","MAGDALENA","META","NARIÑO","NORTE DE SANTANDER","PUTUMAYO","QUINDIO","RISARALDA","SAN ANDRES Y PROVIDENCIA","SANTANDER","SUCRE","TOLIMA","VALLE","VAUPES","VICHADA"];
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
+function fechaISO(s){const m=String(s||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;const n=String(s||'').match(/(\d{4})-(\d{2})-(\d{2})/);return n?n[0]:''}
+function depOf(s){const d=DEPTS.find(x=>norm(x)===norm(s));return d||String(s||'').trim().toUpperCase()}
+function clasTel(s){const r={cel:'',fijo:'',otros:[]};
+ String(s||'').split(/[\/,;]|\s-\s|\sy\s|\so\s/i).forEach(p=>{
+  let d=p.replace(/\D/g,'');if(!d)return;
+  if(d.length===12&&d.startsWith('57'))d=d.slice(2);
+  if(d.length===10&&d[0]==='3'){if(!r.cel)r.cel=d;else r.otros.push(p.trim())}
+  else if((d.length===10&&d.startsWith('60'))||d.length===7||d.length===8){if(!r.fijo)r.fijo=d;else r.otros.push(p.trim())}
+  else r.otros.push(p.trim())});
+ r.otros=r.otros.join(' / ');return r}
+function parseListado(t){
+ t=String(t).replace(/\s+/g,' ');
+ const key='solicitudes de aprendices',i=t.toLowerCase().lastIndexOf(key);
+ if(i>=0)t=t.slice(i+key.length);
+ const dalt=DEPTS.map(d=>d.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+ const re=new RegExp('(.+?)\\s?('+dalt+')\\s-\\s(.+?)\\s?Aprendices requeridos:\\s*(\\d+)\\s*Fecha de creaci[oó]n:\\s*(\\d{1,2}\\/\\d{1,2}\\/\\d{4})\\s*Fecha de cierre:\\s*(\\d{1,2}\\/\\d{1,2}\\/\\d{4})\\s*(?:Ver\\s*-\\s*Aplicar)?','gi');
+ const out=[];let m;
+ while((m=re.exec(t))){out.push({empresa:m[1].trim(),dep:depOf(m[2]),ciudad:m[3].trim(),vac:+m[4],creacion:fechaISO(m[5]),cierre:fechaISO(m[6])})}
+ return out}
+const LABELS=[['dep',/Departamento\s*:/i],['ciudad',/Ciudad\s*:/i],['enc',/Persona de contacto\s*:/i],['dir',/Direcci[oó]n\s*:/i],['tel',/Tel[eé]fono\s*:/i],['correo',/Correo electr[oó]nico\s*:/i],['perfil',/Perfil\s*:/i],['func',/Funciones a desarrollar\s*:/i],['vac',/Aprendices requeridos\s*:/i],['apl',/Aprendices aplicados\s*:/i],['cre',/Fecha de creaci[oó]n\s*:/i],['cie',/Fecha de cierre\s*:/i]];
+function parseDetalle(t){
+ t=String(t);
+ const mk='detalle de la solicitud',mi=t.toLowerCase().lastIndexOf(mk);
+ let base=t,prog='';
+ if(mi>=0){base=t.slice(mi+mk.length)}
+ else{const c=/Persona de contacto\s*:/i.exec(t);if(!c)return null;
+  const head=t.slice(0,c.index);let last=-1,m,re=/Departamento\s*:/gi;
+  while((m=re.exec(head)))last=m.index;
+  if(last>=0)base=t.slice(last)}
+ const pos=[];
+ LABELS.forEach(([k,re])=>{const m=re.exec(base);if(m)pos.push({k,s:m.index,e:m.index+m[0].length})});
+ if(pos.length<4)return null;
+ pos.sort((a,b)=>a.s-b.s);
+ prog=base.slice(0,pos[0].s).replace(/[×✕]/g,' ');
+ const o={};
+ pos.forEach((p,i)=>{o[p.k]=base.slice(p.e,i+1<pos.length?pos[i+1].s:base.length)});
+ const one=s=>(s||'').replace(/\s+/g,' ').trim();
+ const multi=s=>(s||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).join('\n');
+ const num=s=>{const m=String(s||'').match(/\d+/);return m?+m[0]:''};
+ const em=(o.correo||'').match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);
+ return {programa:one(prog),dep:o.dep?depOf(one(o.dep)):'',ciudad:one(o.ciudad),enc:one(o.enc),dir:one(o.dir),
+  telRaw:one(o.tel),correo:em?em[0]:one(o.correo),perfil:multi(o.perfil),func:multi(o.func),
+  vac:num(o.vac),aplicados:num(o.apl),creacion:fechaISO(o.cre),cierre:fechaISO(o.cie)}}
+// Datos que entrega el marcador (una oferta)
+function normSGVA(r){const t=clasTel(r.tel);const em=String(r.correo||'').match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/);
+ const ap=(r.aplicados===undefined||r.aplicados===null||r.aplicados==='')?'':+String(r.aplicados).replace(/\D/g,'');
+ return {sid:String(r.sid||''),empresa:String(r.empresa||'').trim(),dep:r.dep?depOf(r.dep):'',ciudad:String(r.ciudad||'').trim(),vac:(r.vac===undefined||r.vac==='')?'':+r.vac,aplicados:ap,
+  creacion:fechaISO(r.creacion),cierre:fechaISO(r.cierre),programa:String(r.programa||'').trim(),enc:String(r.enc||'').trim(),dir:String(r.dir||'').trim(),
+  correo:em?em[0]:String(r.correo||'').trim(),cel:t.cel,fijo:t.fijo,telExtra:t.otros,perfil:String(r.perfil||'').trim(),func:String(r.func||'').trim()}}
+
+// ---- Temas de estudio detectados en perfil y funciones ----
+const TEMAS=[
+ {id:'dev',n:'Fundamentos de desarrollo de software',t:'t',re:/desarrollo (de )?(software|web|de aplicaci|de sistemas)|desarrollador|programaci|software|codigo|aplicativ|temas de desarrollo|aprendiz de desarrollo/,sub:['Fundamentos de programación y buenas prácticas','POO y estructuras de datos','Bases de datos y consumo de APIs','Control de versiones con Git']},
+ {id:'pop',n:'Lógica de programación y algoritmos',t:'t',re:/logica de programacion|algoritmo|estructuras? de datos|\bpoo\b|orientada a objetos|patrones de diseno/,sub:['Variables, condicionales, ciclos y funciones','Estructuras de datos: listas, pilas, colas, árboles','Programación orientada a objetos','Patrones de diseño básicos']},
+ {id:'web',n:'HTML y CSS',t:'t',re:/\bhtml5?\b|\bcss3?\b|maquetaci|diseno web|paginas? web|sitios? web|bootstrap|tailwind|responsiv/,sub:['HTML5 semántico y formularios','Selectores, modelo de caja, flexbox y grid','Diseño responsive con media queries','Accesibilidad básica'],u:'https://developer.mozilla.org/es/docs/Learn'},
+ {id:'js',n:'JavaScript',t:'t',re:/javascript|\bjs\b|ecmascript|jquery/,sub:['Variables, funciones, arrays y objetos','DOM y eventos','Asincronía: promesas, async/await y fetch','Módulos ES y manejo de errores'],u:'https://developer.mozilla.org/es/docs/Web/JavaScript'},
+ {id:'ts',n:'TypeScript',t:'t',re:/typescript/,sub:['Tipos básicos, interfaces y genéricos','Configuración de tsconfig','Tipado de funciones y objetos'],u:'https://www.typescriptlang.org/docs/handbook/intro.html'},
+ {id:'front',n:'Frameworks front-end (React, Angular, Vue)',t:'t',re:/\breact|angular|\bvue\b|next\.?js|frontend|front-end|front end/,sub:['Componentes, props y estado','Hooks (React) o directivas (Vue/Angular)','Enrutamiento y consumo de APIs','Gestión de estado básica'],u:'https://es.react.dev/learn'},
+ {id:'node',n:'Node.js y Express',t:'t',re:/node\.?js|express|nestjs/,sub:['Módulos, npm y package.json','Servidor con Express: rutas y middlewares','Variables de entorno y autenticación (JWT)','Conexión a bases de datos'],u:'https://nodejs.org/es/learn'},
+ {id:'api',n:'APIs REST y servicios web',t:'t',re:/\bapis?\b|\brest(ful)?\b|web services?|servicios? web|soap|microservicio|integracion de sistemas|\bjson\b/,sub:['Verbos HTTP y códigos de estado','Diseño de endpoints REST y JSON','Consumir y probar APIs (fetch, Postman)','Autenticación y CORS'],u:'https://developer.mozilla.org/es/docs/Web/HTTP'},
+ {id:'java',n:'Java',t:'t',re:/\bjava\b|spring|\bjsp\b|hibernate|swing/,sub:['POO: clases, herencia, interfaces, polimorfismo','Colecciones, excepciones y streams','JDBC y conexión a bases de datos','Spring Boot básico (si lo piden)'],u:'https://dev.java/learn/'},
+ {id:'python',n:'Python',t:'t',re:/python|django|flask|pandas|fastapi/,sub:['Sintaxis, estructuras de datos y funciones','Módulos, entornos virtuales y pip','Archivos y consumo de APIs','Pandas básico o Flask/Django según el caso'],u:'https://docs.python.org/es/3/tutorial/'},
+ {id:'csharp',n:'C# y .NET',t:'t',re:/c#|\.net|dotnet|asp\.net|visual studio/,sub:['Sintaxis de C# y POO','LINQ y colecciones','ASP.NET Core y Entity Framework básico','Manejo de excepciones'],u:'https://learn.microsoft.com/es-es/dotnet/csharp/'},
+ {id:'php',n:'PHP, Laravel y WordPress',t:'t',re:/\bphp\b|laravel|codeigniter|wordpress|woocommerce/,sub:['Sintaxis de PHP y formularios','Conexión a MySQL (PDO/MySQLi)','Laravel: rutas, controladores y Eloquent','WordPress: temas y plugins (si aplica)'],u:'https://www.php.net/manual/es/getting-started.php'},
+ {id:'mobile',n:'Desarrollo móvil',t:'t',re:/android|\bios\b|flutter|react native|kotlin|swift|aplicaciones? moviles?|app movil/,sub:['Ciclo de vida de una app móvil','Componentes de UI y navegación','Consumo de APIs y almacenamiento local','Publicación básica en tiendas'],u:'https://docs.flutter.dev/get-started'},
+ {id:'sql',n:'SQL y bases de datos relacionales',t:'t',re:/\bsql\b|mysql|postgres|sql server|oracle|base de datos|bases de datos|\bbd\b/,sub:['SELECT, WHERE, ORDER BY, GROUP BY','JOIN (INNER, LEFT) y subconsultas','INSERT/UPDATE/DELETE y transacciones','Modelo entidad-relación y normalización','Índices y vistas'],u:'https://www.postgresql.org/docs/current/tutorial.html'},
+ {id:'nosql',n:'MongoDB y NoSQL',t:'t',re:/mongo|nosql|firebase|redis/,sub:['Documentos y colecciones','CRUD básico en MongoDB','Cuándo usar NoSQL frente a SQL','Firebase/Firestore (si aplica)'],u:'https://www.mongodb.com/docs/manual/tutorial/'},
+ {id:'bi',n:'Análisis de datos y Power BI',t:'t',re:/power ?bi|tableau|analisis de datos|analitica|dashboards?|business intelligence|\bbi\b|\betl\b|big data/,sub:['Limpieza y modelado de datos','Medidas y DAX básico (Power BI)','Dashboards y visualización','Fuentes de datos y ETL básico'],u:'https://learn.microsoft.com/es-es/power-bi/'},
+ {id:'excel',n:'Excel y ofimática',t:'t',re:/excel|ofimatica|microsoft office|hojas de calculo|google sheets/,sub:['Fórmulas (BUSCARV/XLOOKUP, SI, SUMAR.SI)','Tablas dinámicas','Gráficos y validación de datos','Macros básicas'],u:'https://support.microsoft.com/es-es/excel'},
+ {id:'git',n:'Git y GitHub',t:'t',re:/\bgit\b|github|gitlab|bitbucket|control de versiones/,sub:['init, add, commit, status, log','Ramas, merge y resolución de conflictos','Remotos: clone, push, pull y pull requests','.gitignore y flujo de trabajo en equipo'],u:'https://git-scm.com/book/es/v2'},
+ {id:'docker',n:'Docker y contenedores',t:'t',re:/docker|kubernetes|contenedores/,sub:['Imágenes frente a contenedores','Dockerfile básico','docker compose','Volúmenes y redes'],u:'https://docs.docker.com/get-started/'},
+ {id:'cloud',n:'Nube (AWS, Azure, GCP)',t:'t',re:/\baws\b|azure|\bgcp\b|google cloud|\bnube\b|cloud/,sub:['IaaS, PaaS y SaaS','Cómputo, almacenamiento y bases de datos gestionadas','Costos y buenas prácticas de seguridad','Desplegar una app sencilla'],u:'https://aws.amazon.com/es/getting-started/'},
+ {id:'devops',n:'CI/CD y DevOps',t:'t',re:/devops|ci\/cd|jenkins|pipeline|integracion continua/,sub:['Integración y entrega continua','GitHub Actions o Jenkins básico','Pruebas automáticas en el pipeline','Despliegue automatizado'],u:'https://docs.github.com/es/actions'},
+ {id:'linux',n:'Linux y sistemas operativos',t:'t',re:/linux|ubuntu|\bbash\b|windows server|sistemas operativos|servidores?/,sub:['Comandos básicos: ls, cd, grep, chmod, systemctl','Permisos, usuarios y procesos','Scripts bash simples','Servidores web (Nginx/Apache) básico']},
+ {id:'redes',n:'Redes y conectividad',t:'t',re:/\bredes?\b(?! sociales)|cisco|\btcp|routers?|switch|cableado|conectividad|\bvpn\b|firewall/,sub:['Modelo OSI y TCP/IP','Direccionamiento IP, subredes, DNS y DHCP','Configuración básica de routers y switches','Diagnóstico: ping, traceroute, nslookup']},
+ {id:'seg',n:'Ciberseguridad',t:'t',re:/ciberseguridad|seguridad informatica|seguridad de la informacion|pentest|owasp|hacking/,sub:['OWASP Top 10','Contraseñas, cifrado y autenticación','Inyección SQL y XSS','Buenas prácticas de seguridad de la información'],u:'https://owasp.org/www-project-top-ten/'},
+ {id:'soporte',n:'Soporte técnico y TI',t:'t',re:/soporte|mesa de ayuda|help ?desk|mantenimiento de (equipos|computadores)|hardware|\bti\b|tecnologias? de la informacion|infraestructura tecnologica|ensamble/,sub:['Diagnóstico de fallas de hardware y software','Instalación y configuración de Windows y ofimática','Redes de oficina básicas','Atención al usuario y registro de tickets']},
+ {id:'qa',n:'Pruebas de software (QA)',t:'t',re:/\bqa\b|pruebas|testing|\btest\b|aseguramiento de calidad|casos de prueba|selenium|cypress|\bjest\b/,sub:['Tipos de pruebas: unitarias, integración, funcionales','Casos de prueba y reporte de errores','Pruebas automáticas (Jest, Selenium, Cypress)','Ciclo de vida del defecto'],u:'https://jestjs.io/es-ES/docs/getting-started'},
+ {id:'agil',n:'Metodologías ágiles (Scrum)',t:'t',re:/scrum|agil|kanban|sprint|\bjira\b|metodologias?/,sub:['Roles, eventos y artefactos de Scrum','Historias de usuario y backlog','Kanban y tableros (Jira, Trello)','Estimación y retrospectivas'],u:'https://scrumguides.org/'},
+ {id:'uml',n:'Análisis y diseño (UML y requisitos)',t:'t',re:/\buml\b|casos de uso|requerimientos|requisitos|levantamiento de informacion|analisis de sistemas|modelado|diagramas/,sub:['Requisitos funcionales y no funcionales','Casos de uso y diagramas de clases','Diagramas de secuencia y entidad-relación','Prototipos (Figma)']},
+ {id:'doc',n:'Documentación técnica',t:'t',re:/document(ar|acion|os? tecnicos?)|manuales?|bitacora|\binformes?\b|actas/,sub:['Redacción de documentación técnica y manuales','Informes de avance y actas','Documentar código (README, comentarios)','Control de versiones de documentos']},
+ {id:'ia',n:'Inteligencia artificial',t:'t',re:/inteligencia artificial|\bia\b|machine learning|aprendizaje automatico|chatbots?|\bllm\b|openai|prompt/,sub:['Conceptos: IA, machine learning y modelos de lenguaje','Uso responsable de herramientas de IA (prompting)','Integrar APIs de IA en aplicaciones','Casos de uso: chatbots, automatización, análisis de datos'],u:'https://developers.google.com/machine-learning/crash-course'},
+ {id:'auto',n:'Automatización y control industrial',t:'t',re:/automatizacion|\bplc\b|scada|instrumentacion|control industrial|robotica|ingenieria en planta|procesos industriales|mantenimiento industrial|mecatronica|electronica/,sub:['Fundamentos de automatización y control','PLC y lógica ladder','Sensores, actuadores y SCADA/HMI','Seguridad industrial y lectura de diagramas']},
+ {id:'erp',n:'ERP y sistemas empresariales',t:'t',re:/\berp\b|\bsap\b|odoo|siesa|world office|\bcrm\b|salesforce/,sub:['Qué es un ERP y sus módulos (inventario, contabilidad, compras)','Parametrización y reportes','Integración de datos entre sistemas','Manejo de SAP/Odoo/CRM según la empresa']},
+ {id:'ingles',n:'Inglés técnico',t:'t',re:/ingles|english|bilingue/,sub:['Vocabulario técnico de TI','Lectura de documentación técnica en inglés','Correos profesionales en inglés','Conversación básica de entrevista (nivel B1)']},
+ {id:'blandas',n:'Habilidades blandas y ética laboral',t:'b',re:/trabajo en equipo|comunicacion|proactiv|responsabilidad|honestidad|respeto|trato cordial|liderazgo|adaptabilidad|atencion al cliente|servicio al cliente/,sub:['Comunicación asertiva y trabajo en equipo','Responsabilidad, puntualidad y ética laboral','Atención y trato cordial','Cómo presentarte en una entrevista']}
+];
+const TMAP=Object.fromEntries(TEMAS.map(t=>[t.id,t]));
+const BASE=['pop','web','js','sql','git'];
+function temasOferta(o){const t=norm([o.perfil,o.func,o.programa].join(' '));return TEMAS.filter(x=>x.re.test(t)).map(x=>x.id)}
+// Reúne los temas de varias ofertas: los más repetidos primero
+function planEstudio(ofs,base){
+ const m=new Map();
+ const add=(k,nombre,o,t,sub,u,b)=>{if(!m.has(k))m.set(k,{k,nombre,tipo:t,sub,u,ofertas:[],base:!!b});if(o)m.get(k).ofertas.push(o)};
+ ofs.forEach(o=>{
+  temasOferta(o).forEach(id=>{const x=TMAP[id];add(id,x.n,o,x.t,x.sub,x.u)});
+  (o.temasExtra||[]).forEach(n=>add('x:'+norm(n),n,o,'x',[],''))});
+ if(base)BASE.forEach(id=>{if(!m.has(id)){const x=TMAP[id];add(id,x.n,null,x.t,x.sub,x.u,true)}});
+ const rk={t:0,x:1,b:2};
+ return [...m.values()].sort((a,b)=>(b.ofertas.length-a.ofertas.length)||(rk[a.tipo]-rk[b.tipo])||a.nombre.localeCompare(b.nombre))}
+</script>
+
+<!-- ===== MARCADOR: se ejecuta en la página del SGVA ===== -->
+<script id="bm">
+function leerSGVA(){
+ var APP='__APP__';
+ var $=function(i){return document.getElementById(i)};
+ var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+ var tx=function(e){return e?String(e.innerText||e.textContent||'').replace(/\s+/g,' ').trim():''};
+ var ml=function(e){return e?String(e.innerText||e.textContent||'').split(/\r?\n/).map(function(s){return s.trim()}).filter(Boolean).join('\n'):''};
+ if(!$('div_solicitudes')||!document.querySelector('#div_solicitudes button[data-id-solicitud]')){alert('Primero entra a Buscar empresas, elige departamento y ciudad y pulsa Buscar. Luego toca este marcador.');return;}
+ var old=$('sgvaBox');if(old)old.remove();
+ var box=document.createElement('div');box.id='sgvaBox';
+ box.style.cssText='position:fixed;z-index:99999;top:10px;right:10px;left:10px;max-width:560px;margin:auto;background:#fff;color:#111;border:3px solid #39a900;border-radius:12px;padding:14px;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)';
+ document.body.appendChild(box);
+ var say=function(h){box.innerHTML=h};
+ var ids=['lbl_modal_solicitud_especialidad','lbl_modal_solicitud_dpto','lbl_modal_solicitud_ciudad','lbl_modal_solicitud_contacto','lbl_modal_solicitud_direccion','lbl_modal_solicitud_telefono','lbl_modal_solicitud_email','lbl_modal_solicitud_perfil','lbl_modal_solicitud_funciones','lbl_modal_solicitud_requeridos','lbl_modal_solicitud_aplicados','lbl_modal_solicitud_fecha_creacion','lbl_modal_solicitud_fecha_cierre'];
+ (async function(){
+  var out=[],vistos={},sinDetalle=0,pag=1;
+  while(true){
+   var btns=[].slice.call(document.querySelectorAll('#div_solicitudes button[data-id-solicitud]'));
+   var nuevos=btns.filter(function(b){return !vistos[b.getAttribute('data-id-solicitud')]});
+   if(!nuevos.length)break;
+   for(var i=0;i<nuevos.length;i++){
+    var b=nuevos[i],sid=b.getAttribute('data-id-solicitud');vistos[sid]=1;
+    var card=b.closest('.divSolicitudRequeridaCasillaContenedor')||b.parentNode.parentNode.parentNode;
+    var ls=[].slice.call(card.querySelectorAll('label')).map(tx);
+    var o={sid:sid,empresa:ls[0]||''};
+    var dc=(ls[1]||'').split(' - ');o.dep=dc.shift()||'';o.ciudad=dc.join(' - ');
+    ls.forEach(function(s){var m;
+     if((m=s.match(/Aprendices requeridos:\s*(\d+)/i)))o.vac=+m[1];
+     if((m=s.match(/Fecha de creaci.n:\s*(\S+)/i)))o.creacion=m[1];
+     if((m=s.match(/Fecha de cierre:\s*(\S+)/i)))o.cierre=m[1];});
+    say('<b>Leyendo ofertas…</b><br>Página '+pag+' · oferta '+(out.length+1)+': '+o.empresa+'<br><small>No cierres esta pestaña.</small>');
+    ids.forEach(function(id){var e=$(id);if(e)e.textContent='';});
+    b.click();
+    var ok=false;
+    for(var k=0;k<45;k++){await sleep(200);if(tx($('lbl_modal_solicitud_fecha_cierre'))){ok=true;break;}}
+    if(ok){
+     o.programa=tx($('lbl_modal_solicitud_especialidad'));o.enc=tx($('lbl_modal_solicitud_contacto'));
+     o.dir=tx($('lbl_modal_solicitud_direccion'));o.tel=tx($('lbl_modal_solicitud_telefono'));
+     o.correo=tx($('lbl_modal_solicitud_email'));o.perfil=ml($('lbl_modal_solicitud_perfil'));
+     o.func=ml($('lbl_modal_solicitud_funciones'));o.aplicados=tx($('lbl_modal_solicitud_aplicados'));
+    }else{sinDetalle++;}
+    var c=$('btn_modal_solicitud_cerrar');if(c)c.click();
+    await sleep(600);
+    out.push(o);
+   }
+   var sig=$('btn_pagina_siguiente');
+   if(sig&&!sig.disabled&&getComputedStyle(sig).display!=='none'){
+    sig.click();pag++;
+    for(var q=0;q<40;q++){await sleep(250);
+     var nb=[].slice.call(document.querySelectorAll('#div_solicitudes button[data-id-solicitud]'));
+     if(nb.some(function(x){return !vistos[x.getAttribute('data-id-solicitud')]}))break;}
+   }else break;
+  }
+  var json=JSON.stringify({v:1,fuente:'sgva',fecha:new Date().toISOString(),ofertas:out});
+  var b64=btoa(unescape(encodeURIComponent(json)));
+  try{navigator.clipboard.writeText(json)}catch(e){}
+  say('<b>Listo: '+out.length+' oferta(s) leída(s)'+(sinDetalle?' ('+sinDetalle+' sin detalle)':'')+'.</b><br>Los datos ya quedaron copiados. Elige cómo llevarlos a la app:<br><br>'
+   +'<a id="sgvaApp" target="_blank" rel="noopener" style="background:#39a900;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;display:inline-block" href="'+APP+'#sgva='+encodeURIComponent(b64)+'">Abrir en la app</a> '
+   +'<button id="sgvaCopy" style="padding:8px 12px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer">Copiar de nuevo</button> '
+   +'<button id="sgvaX" style="padding:8px 12px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer">Cerrar</button>'
+   +'<textarea id="sgvaTxt" readonly style="display:none;width:100%;height:80px;margin-top:8px"></textarea>');
+  $('sgvaX').onclick=function(){box.remove()};
+  $('sgvaCopy').onclick=function(){var t=$('sgvaTxt');t.value=json;
+   try{navigator.clipboard.writeText(json).then(function(){$('sgvaCopy').textContent='¡Copiado!'},function(){t.style.display='block';t.select()})}catch(e){t.style.display='block';t.select()}};
+ })();
+}
+</script>
+
+<!-- ===== APLICACIÓN ===== -->
+<script>
+const LS='sgva_postulaciones_v2';
+const PLANT={asunto:'Postulación a etapa productiva – {nombre} ({programa})',
+cuerpo:`Buenos días, {empresa}.
+
+Mi nombre es {nombre}, aprendiz del SENA del programa {programa} (ficha {ficha}). Me dirijo a ustedes para postularme a la oferta de aprendiz de etapa productiva publicada en el SGVA.
+
+Cuento con conocimientos en HTML, CSS, JavaScript, Supabase/PostgreSQL, Java, Python y Git/GitHub. Mi portafolio: {link}
+
+Quedo atento a su respuesta para coordinar una entrevista.
+
+Cordialmente,
+{nombre}
+Cel: {celular}`};
+const ESTADOS={pendiente:'Pendiente',postulado:'Postulado',sinresp:'Sin respuesta',respondio:'Me respondió',descartado:'Descartada'};
+let S={ofertas:[],perfil:{programa:'Tecnólogo en Análisis y Desarrollo de Software (ADSO)'},plantilla:PLANT,hecho:{}};
+function migra(o){const t=clasTel(o.tel);
+ return {id:o.id||uid(),empresa:o.empresa||'',dep:o.dep||'',ciudad:o.ciudad||'',programa:o.programa||'',vac:o.vac,aplicados:o.post,creacion:o.ini||'',cierre:o.fin||'',
+  enc:o.enc||'',correo:o.correo||'',cel:t.cel,fijo:t.fijo,telExtra:t.otros,dir:o.dir||'',perfil:o.perfil||'',func:o.func||'',notas:o.notas||'',
+  estado:ESTADOS[o.estado]?o.estado:'pendiente',fpost:o.fpost,creado:o.creado||Date.now()}}
+const esV1=o=>('ini' in o)||('tel' in o);
+try{const d=JSON.parse(localStorage.getItem(LS)||'null');
+ if(d){S=Object.assign(S,d);if(!S.hecho)S.hecho={}}
+ else{const o=JSON.parse(localStorage.getItem('sgva_postulaciones_v1')||'null');
+  if(o){S.perfil=o.perfil||S.perfil;S.plantilla=o.plantilla||S.plantilla;S.ofertas=(o.ofertas||[]).map(migra)}}}catch(e){}
+const F={dep:'',ciu:new Set(),q:'',est:'',cerr:true};
+const sel=new Set();let pendDet=null,ORD='cierre';
+const $=s=>document.querySelector(s);
+const save=()=>localStorage.setItem(LS,JSON.stringify(S));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function hoy(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const fd=d=>d?d.split('-').reverse().join('/'):'—';
+const dias=d=>Math.round((new Date(d+'T00:00:00')-new Date(hoy()+'T00:00:00'))/864e5);
+function rel(d){const n=dias(d);return n===0?'hoy':n===1?'mañana':n>1?`en ${n} días`:n===-1?'ayer':`hace ${-n} días`}
+const fdL=d=>d?new Date(d+'T00:00:00').toLocaleDateString('es-CO',{weekday:'long',day:'numeric',month:'long',year:'numeric'}):'Sin fecha de cierre';
+const fmtCel=d=>d.replace(/(\d{3})(\d{3})(\d{4})/,'$1 $2 $3');
+const fmtFijo=d=>d.length===10?d.replace(/(\d{3})(\d{3})(\d{4})/,'($1) $2 $3'):d.replace(/(\d{3})(\d+)/,'$1 $2');
+const mailOk=s=>/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(s||'');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2400)}
+const ordenar=(a,b)=>(a.cierre||'9999').localeCompare(b.cierre||'9999')||(a.creacion||'').localeCompare(b.creacion||'')||String(a.empresa).localeCompare(String(b.empresa));
+
+// ---------- Navegación ----------
+function go(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ if(t==='postular')renderPost();if(t==='estudio')renderEstudio();window.scrollTo(0,0)}
+$('#nav').onclick=e=>{if(e.target.dataset.t)go(e.target.dataset.t)};
+$('#irPost').onclick=()=>{if(!sel.size)return toast('Selecciona al menos una oferta');go('postular')};
+$('#f_dep').innerHTML='<option value="">—</option>'+DEPTS.map(d=>`<option>${d}</option>`).join('');
+function renderAll(){renderCal();renderOfertas();if($('#estudio').classList.contains('on'))renderEstudio()}
+
+// ---------- Tarjetas ----------
+function chipsTemas(o,max){
+ const ids=temasOferta(o),ex=o.temasExtra||[];
+ const all=[...ids.map(i=>`<span class="tm ${TMAP[i].t==='b'?'b':''}">${esc(TMAP[i].n)}</span>`),...ex.map(n=>`<span class="tm x">${esc(n)}</span>`)];
+ return max&&all.length>max?all.slice(0,max).join('')+`<span class="tm">+${all.length-max}</span>`:all.join('')}
+function bloqueEstudio(o){
+ const ids=temasOferta(o),ex=o.temasExtra||[],tec=ids.some(i=>TMAP[i].t==='t');
+ return `<div class="meta" style="margin-top:8px"><b>📚 Qué repasar:</b> ${chipsTemas(o)||'<span class="meta">sin temas detectados</span>'}
+  ${tec?'':'<div>Esta oferta no menciona tecnologías específicas: repasa lo básico (lógica, SQL, Git, HTML/CSS/JS).</div>'}
+  ${ids.length?`<details><summary>Ver qué repasar en cada tema</summary><ul style="margin:6px 0 0 18px;padding:0">${ids.map(i=>`<li><b>${esc(TMAP[i].n)}:</b> ${TMAP[i].sub.map(esc).join('; ')}</li>`).join('')}</ul></details>`:''}
+  <button class="s tema" style="margin-top:6px">＋ Temas extra</button></div>`}
+function telHtml(o){const tel=[];
+ if(o.cel)tel.push(`📱 ${fmtCel(o.cel)} <span class="badge g">WhatsApp</span>`);
+ if(o.fijo)tel.push(`☎️ ${fmtFijo(o.fijo)} <span class="badge">Fijo</span>`);
+ if(o.telExtra)tel.push(`<span class="badge w">⚠ número dudoso: ${esc(o.telExtra)}</span>`);
+ if(!o.cel&&o.fijo)tel.push('<span class="badge w">Solo fijo</span>');
+ return tel.length?`<div class="meta">${tel.join(' ')}</div>`:''}
+function acciones(o,compacto){
+ return `<div class="acts">
+  <select class="est" style="width:auto">${Object.entries(ESTADOS).map(([k,v])=>`<option value="${k}" ${o.estado===k?'selected':''}>${v}</option>`).join('')}</select>
+  ${compacto?'<button class="s ver">Ver todo</button>':''}
+  ${mailOk(o.correo)?`<a class="s" href="${gmail([o.correo],'',o,false)}" target="_blank" rel="noopener">Gmail</a>`:''}
+  ${o.cel?`<a class="s" href="${wa(o)}" target="_blank" rel="noopener">WhatsApp</a>`:''}
+  ${compacto?'':'<button class="s ed">Editar</button><button class="s del dl">Borrar</button>'}</div>`}
+function tarjetaCompacta(o){
+ return `<div class="card ${o.estado}" data-id="${o.id}">
+  <h3>${esc(o.empresa||'(sin nombre)')}</h3>
+  <div class="meta">📍 ${esc(o.dep||'—')} - ${esc(o.ciudad||'—')} · 👥 ${o.vac??'—'} cupo(s)${o.aplicados!==''&&o.aplicados!==undefined?` · ${o.aplicados} aplicado(s)`:''} · <span class="badge ${o.estado==='postulado'?'g':''}">${ESTADOS[o.estado]}</span></div>
+  ${chipsTemas(o,4)?`<div style="margin-top:4px">${chipsTemas(o,4)}</div>`:''}
+  ${acciones(o,true)}</div>`}
+function tarjetaCompleta(o){
+ const venc=o.cierre&&o.cierre<hoy(),detalle=!!(o.enc||o.correo||o.perfil||o.func);
+ return `<div class="card ${o.estado} ${venc?'vencida':''}" data-id="${o.id}">
+  <div style="display:flex;gap:8px;align-items:flex-start">
+   <input type="checkbox" style="width:auto;margin-top:5px" class="ck" ${sel.has(o.id)?'checked':''}>
+   <div style="flex:1;min-width:0">
+    <h3>${esc(o.empresa||'(sin nombre de empresa)')}</h3>
+    <div class="meta">📍 ${esc(o.dep||'—')} - ${esc(o.ciudad||'—')}${o.dir?' · '+esc(o.dir):''}</div>
+    <div class="meta">👥 Aprendices requeridos: <b>${o.vac??'—'}</b>${o.aplicados!==undefined&&o.aplicados!==''?` · aplicados: <b>${o.aplicados}</b>${o.fcap?` <small>(al ${fd(o.fcap)})</small>`:''}`:''}</div>
+    <div class="meta">📅 Creación: ${fd(o.creacion)} · Cierre: <b>${fd(o.cierre)}</b>${venc?' <span class="badge w">cerrada</span>':''}</div>
+    ${o.estado==='postulado'&&o.fpost?`<div class="meta">✅ Postulado el ${fd(o.fpost)}</div>`:''}
+    ${detalle?`<div class="meta">${o.enc?'👤 '+esc(o.enc)+'<br>':''}${o.correo?(mailOk(o.correo)?'✉️ '+esc(o.correo):'<span class="badge w">⚠ correo dudoso: '+esc(o.correo)+'</span>'):'<span class="badge w">Sin correo</span>'}</div>`:'<div class="meta"><span class="badge w">Falta el detalle (contacto, perfil, funciones)</span></div>'}
+    ${telHtml(o)}
+    ${o.programa?`<div class="meta"><b>Programa:</b> ${esc(o.programa)}</div>`:''}
+    ${o.perfil?`<div class="meta" style="margin-top:6px"><b>Perfil que buscan</b><pre>${esc(o.perfil)}</pre></div>`:''}
+    ${o.func?`<div class="meta" style="margin-top:6px"><b>Funciones a desarrollar</b><pre>${esc(o.func)}</pre></div>`:''}
+    ${o.notas?`<div class="meta" style="margin-top:6px"><b>Mis notas</b><pre>${esc(o.notas)}</pre></div>`:''}
+    ${bloqueEstudio(o)}
+   </div></div>
+  ${acciones(o,false)}</div>`}
+
+// ---------- Calendario ----------
+let MES=(()=>{const d=new Date();return{y:d.getFullYear(),m:d.getMonth()}})();
+function banner(){
+ const h=hoy(),ab=S.ofertas.filter(o=>o.cierre&&o.cierre>=h).sort(ordenar);
+ const cur=ab.find(o=>o.estado==='postulado'),pend=ab.filter(o=>o.estado==='pendiente');
+ const sig=cur?pend.find(o=>o.cierre>=cur.cierre):pend[0];
+ let t='';
+ if(cur)t+=`<div class="ban"><b>En curso:</b> te postulaste a ${esc(cur.empresa)}; cierra el ${fd(cur.cierre)} (${rel(cur.cierre)}). El SGVA solo permite una postulación a la vez.</div>`;
+ if(sig)t+=`<div class="ban sig"><b>${cur?'Después, la siguiente:':'Siguiente para postularte:'}</b> ${esc(sig.empresa)} · ${esc(sig.ciudad)} · cierra el ${fd(sig.cierre)} (${rel(sig.cierre)})</div>`;
+ else if(!cur)t+=`<div class="ban">${S.ofertas.length?'No tienes ofertas pendientes abiertas.':'Aún no hay ofertas.'} Ve a “⬇️ Importar” para traerlas del SGVA.</div>`;
+ $('#banner').innerHTML=t}
+function renderMes(){
+ const first=new Date(MES.y,MES.m,1),nd=new Date(MES.y,MES.m+1,0).getDate(),off=(first.getDay()+6)%7;
+ const by={};S.ofertas.forEach(o=>{if(o.cierre&&o.estado!=='descartado')(by[o.cierre]=by[o.cierre]||[]).push(o)});
+ let cells=['L','M','M','J','V','S','D'].map(x=>`<small>${x}</small>`).join('');
+ for(let i=0;i<off;i++)cells+='<span></span>';
+ for(let d=1;d<=nd;d++){const iso=`${MES.y}-${String(MES.m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,l=by[iso]||[];
+  const st=l.some(o=>o.estado==='postulado')?'p':l.length?'o':'';
+  cells+=`<button class="dia ${iso===hoy()?'hoy':''} ${st}" data-d="${iso}">${d}${l.length?`<sup>${l.length}</sup>`:''}</button>`}
+ $('#mes').innerHTML=`<div class="mesh"><button class="s" id="mAnt">◀</button><span>${new Date(MES.y,MES.m,1).toLocaleDateString('es-CO',{month:'long',year:'numeric'})}</span><button class="s" id="mSig">▶</button></div><div class="grid">${cells}</div><div class="meta" style="margin-top:6px">Los días marcados son fechas de cierre. Verde: hay una oferta postulada.</div>`;
+ $('#mAnt').onclick=()=>{MES.m--;if(MES.m<0){MES.m=11;MES.y--}renderMes()};
+ $('#mSig').onclick=()=>{MES.m++;if(MES.m>11){MES.m=0;MES.y++}renderMes()};
+ $('#mes').querySelectorAll('.dia').forEach(b=>b.onclick=()=>{const el=document.getElementById('d-'+b.dataset.d);el?el.scrollIntoView({behavior:'smooth',block:'start'}):toast('No hay cierres ese día')})}
+function renderCal(){
+ banner();renderMes();
+ const h=hoy(),l=S.ofertas.filter(o=>o.cierre&&o.cierre>=h&&(o.estado==='pendiente'||o.estado==='postulado'||o.estado==='respondio')).sort(ordenar);
+ if(!l.length){$('#agenda').innerHTML=S.ofertas.length?'<div class="empty">No hay cierres próximos.</div>':'<div class="empty">Aún no tienes ofertas.<br>Ve a “⬇️ Importar” y trae las del SGVA.</div>';return}
+ const g=new Map();l.forEach(o=>{if(!g.has(o.cierre))g.set(o.cierre,[]);g.get(o.cierre).push(o)});
+ $('#agenda').innerHTML=[...g].map(([k,v])=>`<div class="day" id="d-${k}">📅 ${esc(fdL(k))} <small>${rel(k)} · ${v.length} oferta${v.length>1?'s':''}</small></div>${v.map(tarjetaCompacta).join('')}`).join('')}
+
+// ---------- Todas las ofertas ----------
+function filtradas(){return S.ofertas.filter(o=>{
+ if(F.dep&&o.dep!==F.dep)return false;
+ if(F.ciu.size&&!F.ciu.has(norm(o.ciudad)))return false;
+ if(F.est&&o.estado!==F.est)return false;
+ if(!F.cerr&&o.cierre&&o.cierre<hoy())return false;
+ if(F.q&&!norm([o.empresa,o.perfil,o.func,o.programa,o.enc].join(' ')).includes(norm(F.q)))return false;
+ return true})}
+function filtros(){
+ const deps=[...new Set(S.ofertas.map(o=>o.dep).filter(Boolean))].sort();
+ if(F.dep&&!deps.includes(F.dep)){F.dep='';F.ciu.clear()}
+ $('#fDep').innerHTML='<option value="">Todos</option>'+deps.map(d=>`<option ${d===F.dep?'selected':''}>${esc(d)}</option>`).join('');
+ const m=new Map();S.ofertas.filter(o=>!F.dep||o.dep===F.dep).forEach(o=>{if(o.ciudad)m.set(norm(o.ciudad),o.ciudad)});
+ [...F.ciu].forEach(k=>{if(!m.has(k))F.ciu.delete(k)});
+ $('#fCiu').innerHTML=[...m].sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<span class="chip ${F.ciu.has(k)?'on':''}" data-k="${esc(k)}">${esc(v)}</span>`).join('')||'<span class="meta">Aún no hay ciudades guardadas.</span>';
+ $('#dlCiu').innerHTML=[...new Set(S.ofertas.map(o=>o.ciudad).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}
+function renderOfertas(){
+ filtros();
+ const cmp={cierre:ordenar,creacion:(a,b)=>(a.creacion||'').localeCompare(b.creacion||'')||ordenar(a,b),empresa:(a,b)=>String(a.empresa).localeCompare(String(b.empresa)),ciudad:(a,b)=>String(a.ciudad).localeCompare(String(b.ciudad))||ordenar(a,b)}[ORD];
+ const l=filtradas().sort(cmp),c=e=>l.filter(o=>o.estado===e).length;
+ $('#stats').innerHTML=`<span>Mostrando <b>${l.length}</b> de ${S.ofertas.length}</span><span>Pendientes <b>${c('pendiente')}</b></span><span>Postuladas <b>${c('postulado')}</b></span><span>Sin respuesta <b>${c('sinresp')}</b></span><span>Me respondieron <b>${c('respondio')}</b></span><span>Seleccionadas <b>${sel.size}</b></span>`;
+ $('#lista').innerHTML=l.length?l.map(tarjetaCompleta).join(''):`<div class="empty">${S.ofertas.length?'No hay ofertas con estos filtros.':'Aún no tienes ofertas. Ve a “⬇️ Importar”.'}</div>`}
+function verOferta(id){F.dep='';F.ciu.clear();F.q='';F.est='';F.cerr=true;$('#fQ').value='';$('#fEst').value='';$('#fCerr').checked=true;
+ go('ofertas');renderOfertas();const el=document.querySelector(`#lista .card[data-id="${id}"]`);
+ if(el){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),2000)}}
+function onAccion(e){
+ const card=e.target.closest('.card');if(!card||!card.dataset.id)return;
+ const id=card.dataset.id,o=S.ofertas.find(x=>x.id===id);if(!o)return;const c=e.target.classList;
+ if(c.contains('ck')){e.target.checked?sel.add(id):sel.delete(id);renderOfertas()}
+ else if(c.contains('dl')){if(confirm('¿Borrar esta oferta?')){S.ofertas=S.ofertas.filter(x=>x.id!==id);sel.delete(id);save();renderAll()}}
+ else if(c.contains('ed'))editar(id);
+ else if(c.contains('ver'))verOferta(id);
+ else if(c.contains('tema')){const v=prompt('Temas extra para esta oferta (separados por coma):',(o.temasExtra||[]).join(', '));
+  if(v!==null){o.temasExtra=v.split(',').map(s=>s.trim()).filter(Boolean);save();renderAll()}}}
+function onCambio(e){if(!e.target.classList.contains('est'))return;
+ const o=S.ofertas.find(x=>x.id===e.target.closest('.card').dataset.id);o.estado=e.target.value;
+ if(o.estado==='postulado'&&!o.fpost)o.fpost=hoy();save();renderAll()}
+['#lista','#agenda'].forEach(s=>{$(s).onclick=onAccion;$(s).onchange=onCambio});
+$('#fCiu').onclick=e=>{const k=e.target.dataset.k;if(!k)return;F.ciu.has(k)?F.ciu.delete(k):F.ciu.add(k);renderOfertas()};
+$('#fDep').onchange=e=>{F.dep=e.target.value;F.ciu.clear();renderOfertas()};
+$('#fQ').oninput=e=>{F.q=e.target.value;renderOfertas()};
+$('#fEst').onchange=e=>{F.est=e.target.value;renderOfertas()};
+$('#fCerr').onchange=e=>{F.cerr=e.target.checked;renderOfertas()};
+$('#oOrd').onchange=e=>{ORD=e.target.value;renderOfertas()};
+$('#selTodo').onclick=()=>{filtradas().forEach(o=>sel.add(o.id));renderOfertas()};
+$('#selNada').onclick=()=>{sel.clear();renderOfertas()};
+
+// ---------- Guía de estudio ----------
+function ofsEstudio(){const sc=$('#eAlcance').value;
+ if(sc==='sel')return S.ofertas.filter(o=>sel.has(o.id));
+ if(sc==='todas')return S.ofertas;
+ if(sc==='postulado')return S.ofertas.filter(o=>['postulado','sinresp','respondio'].includes(o.estado));
+ return S.ofertas.filter(o=>o.estado!=='descartado'&&(!o.cierre||o.cierre>=hoy()))}
+function semanas(rank,n){const per=Math.ceil(rank.length/n)||1,w=[];for(let i=0;i<n&&i*per<rank.length;i++)w.push(rank.slice(i*per,(i+1)*per));return w}
+function renderEstudio(){
+ const l=ofsEstudio(),base=$('#eBase').checked,sem=Math.max(1,Math.min(12,+$('#eSem').value||4));
+ const rank=planEstudio(l,base);
+ if(!rank.length){$('#estBox').innerHTML='<div class="empty">No hay ofertas para analizar con ese alcance. Importa ofertas con detalle (perfil y funciones) para generar la guía.</div>';return}
+ const total=l.length,hechos=rank.filter(r=>S.hecho[r.k]).length;
+ const rk=rank.filter(r=>r.ofertas.length).map(r=>{const emp=[...new Set(r.ofertas.map(o=>o.empresa))];
+  return `<div style="margin:8px 0"><b>${esc(r.nombre)}</b> <small class="meta">${r.ofertas.length} de ${total} oferta(s)</small><div class="bar"><i style="width:${Math.round(100*r.ofertas.length/total)}%"></i></div><div class="meta">${emp.slice(0,6).map(esc).join(', ')}${emp.length>6?'…':''}</div></div>`}).join('');
+ const wk=semanas(rank,sem).map((ws,i)=>`<div class="wk">Semana ${i+1}</div>`+ws.map(r=>`<div class="tp"><label><input type="checkbox" data-k="${esc(r.k)}" ${S.hecho[r.k]?'checked':''}> <span><b>${esc(r.nombre)}</b> <small class="meta">${r.ofertas.length?r.ofertas.length+' oferta(s)':'repaso base'}</small></span></label>
+  ${r.sub.length||r.u?`<details><summary>Qué repasar</summary>${r.sub.length?`<ul style="margin:6px 0 0 18px;padding:0">${r.sub.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${r.u?`<div style="margin-top:4px"><a href="${esc(r.u)}" target="_blank" rel="noopener">Material oficial</a></div>`:''}</details>`:''}</div>`).join('')).join('');
+ $('#estBox').innerHTML=`<div class="box"><b>Basada en ${total} oferta(s)</b> · ${rank.length} tema(s) · avance <b>${hechos}/${rank.length}</b>
+  <div class="bar" style="height:10px"><i style="width:${Math.round(100*hechos/rank.length)}%"></i></div></div>
+  ${rk?`<div class="box"><h3 style="margin-top:0">Temas más pedidos</h3>${rk}</div>`:''}
+  <div class="box"><h3 style="margin-top:0">Plan por semanas</h3>${wk}</div>`}
+['#eAlcance','#eSem','#eBase'].forEach(s=>$(s).addEventListener('input',renderEstudio));
+$('#estBox').onchange=e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?S.hecho[k]=1:delete S.hecho[k];save();renderEstudio()};
+$('#eReset').onclick=()=>{if(confirm('¿Reiniciar el avance de la guía?')){S.hecho={};save();renderEstudio()}};
+$('#eImp').onclick=()=>window.print();
+$('#eCopia').onclick=()=>{
+ const l=ofsEstudio(),rank=planEstudio(l,$('#eBase').checked),sem=Math.max(1,Math.min(12,+$('#eSem').value||4));
+ let t=`GUÍA DE ESTUDIO (${l.length} ofertas)\n`;
+ semanas(rank,sem).forEach((ws,i)=>{t+=`\nSEMANA ${i+1}\n`;ws.forEach(r=>{t+=`[ ] ${r.nombre}${r.ofertas.length?` (${r.ofertas.length} ofertas)`:' (repaso base)'}\n`;r.sub.forEach(s=>t+=`    - ${s}\n`)})});
+ navigator.clipboard.writeText(t).then(()=>toast('Plan copiado'),()=>toast('No pude copiar'))};
+
+// ---------- Importar ----------
+const msg=h=>{$('#msg').innerHTML=h};
+function fusiona(o,d){const t=clasTel(d.telRaw);
+ Object.assign(o,{programa:d.programa||o.programa,enc:d.enc,dir:d.dir,correo:d.correo,perfil:d.perfil,func:d.func,aplicados:d.aplicados,fcap:hoy(),cel:t.cel,fijo:t.fijo,telExtra:t.otros});
+ if(!o.vac&&d.vac)o.vac=d.vac}
+function agregaTarjetas(l){let nuevas=0,ya=0;
+ l.forEach(c=>{const ex=S.ofertas.find(o=>norm(o.empresa)===norm(c.empresa)&&norm(o.ciudad)===norm(c.ciudad)&&o.creacion===c.creacion&&o.cierre===c.cierre);
+  if(ex){ex.vac=c.vac;ya++}else{S.ofertas.push({id:uid(),...c,estado:'pendiente',creado:Date.now()});nuevas++}});
+ return{nuevas,ya}}
+function importarJSON(d){
+ const arr=Array.isArray(d)?d:(d.ofertas||[]);let nu=0,ac=0,sd=0;
+ arr.forEach(r=>{const n=normSGVA(r);
+  const det=!!(n.enc||n.perfil||n.func||n.correo||n.cel||n.fijo||n.telExtra||n.dir);
+  const ex=S.ofertas.find(o=>n.sid&&o.sid===n.sid)||S.ofertas.find(o=>norm(o.empresa)===norm(n.empresa)&&norm(o.ciudad)===norm(n.ciudad)&&o.creacion===n.creacion&&o.cierre===n.cierre);
+  if(ex){ex.sid=ex.sid||n.sid;['vac','creacion','cierre','dep','ciudad','empresa'].forEach(k=>{if(n[k]!==''&&n[k]!==undefined)ex[k]=n[k]});
+   if(det)Object.assign(ex,{programa:n.programa||ex.programa,enc:n.enc,dir:n.dir,correo:n.correo,cel:n.cel,fijo:n.fijo,telExtra:n.telExtra,perfil:n.perfil,func:n.func,aplicados:n.aplicados,fcap:hoy()});
+   ac++}
+  else{S.ofertas.push({id:uid(),...n,estado:'pendiente',creado:Date.now(),...(det?{fcap:hoy()}:{})});nu++}
+  if(!det)sd++});
+ save();renderAll();return{nu,ac,sd,total:arr.length}}
+const resumenJSON=r=>`<div>✅ ${r.total} oferta(s) leída(s): <b>${r.nu}</b> nueva(s), <b>${r.ac}</b> actualizada(s)${r.sd?`, ${r.sd} sin detalle`:''}.</div><div style="margin-top:6px"><button class="b" onclick="go('cal')">Ver calendario</button> <button class="s" onclick="go('ofertas')">Ver todas las ofertas</button></div>`;
+function procesar(){
+ const t=$('#pegado').value.trim();if(!t)return toast('Pega primero el texto');
+ $('#cola').innerHTML='';pendDet=null;
+ if(t[0]==='{'||t[0]==='['){let d;try{d=JSON.parse(t)}catch(e){return msg('<div>⚠ El texto parece datos del marcador pero está incompleto. Vuelve a copiarlo.</div>')}
+  msg(resumenJSON(importarJSON(d)));$('#pegado').value='';return}
+ if(/Persona de contacto\s*:/i.test(t)||/Detalle de la solicitud/i.test(t)){
+  const d=parseDetalle(t);
+  if(!d)return msg('<div>⚠ No reconocí el detalle. Copia desde “Detalle de la solicitud” hasta los botones.</div>');
+  const extra=agregaTarjetas(parseListado(t.replace(/Detalle de la solicitud[\s\S]*?Fecha de cierre\s*:\s*\d{1,2}\/\d{1,2}\/\d{4}(\s*Aplicar)?(\s*Cerrar)?/i,' ')));
+  const nota=extra.nuevas?`<div>➕ También se crearon ${extra.nuevas} tarjeta(s) del listado.</div>`:'';
+  const cand=S.ofertas.filter(o=>o.dep===d.dep&&norm(o.ciudad)===norm(d.ciudad)&&+o.vac===+d.vac&&o.creacion===d.creacion&&o.cierre===d.cierre);
+  if(cand.length===1){fusiona(cand[0],d);save();renderAll();
+   msg(`<div>✅ Detalle unido a <b>${esc(cand[0].empresa)}</b> (${esc(cand[0].ciudad)}).</div>${nota}`);$('#pegado').value='';return}
+  if(cand.length>1){save();renderAll();pendDet=d;
+   msg(`<div>Hay varias tarjetas iguales en ciudad, cupos y fechas. ¿A cuál pertenece este detalle?</div>${nota}`);
+   $('#cola').innerHTML=cand.map(o=>`<button class="s pick" data-id="${o.id}" style="margin:6px 6px 0 0">${esc(o.empresa)}</button>`).join('');return}
+  save();renderAll();limpiar();const t2=clasTel(d.telRaw);
+  llenar({dep:d.dep,ciudad:d.ciudad,programa:d.programa,vac:d.vac,aplicados:d.aplicados,creacion:d.creacion,cierre:d.cierre,enc:d.enc,correo:d.correo,cel:t2.cel,fijo:t2.fijo,dir:d.dir,perfil:d.perfil,func:d.func,notas:t2.otros?'Otros teléfonos del SGVA: '+t2.otros:''});
+  $('#detForm').open=true;$('#f_empresa').focus();
+  msg(`<div>No encontré la tarjeta de esta oferta. Escribe el nombre de la empresa en el formulario de abajo y guarda (o usa el marcador, que trae todo junto).</div>${nota}`);return}
+ const l=parseListado(t);
+ if(!l.length)return msg('<div>⚠ No reconocí ofertas. Pega los datos del marcador o el texto de “Seleccionar todo”.</div>');
+ const r=agregaTarjetas(l);save();renderAll();$('#pegado').value='';
+ msg(`<div>✅ ${r.nuevas} oferta(s) nueva(s)${r.ya?` · ${r.ya} ya estaba(n)`:''}:</div>`+l.map(c=>`<div>• ${esc(c.empresa)} — ${esc(c.ciudad)} — cierra ${fd(c.cierre)}</div>`).join('')+'<div style="margin-top:8px">Falta el detalle de cada una: pégalo aquí o usa el marcador.</div>')}
+$('#btnImp').onclick=procesar;
+$('#btnVaciar').onclick=()=>{$('#pegado').value='';msg('');$('#cola').innerHTML=''};
+$('#cola').onclick=e=>{if(!e.target.classList.contains('pick')||!pendDet)return;
+ const o=S.ofertas.find(x=>x.id===e.target.dataset.id);fusiona(o,pendDet);pendDet=null;save();renderAll();
+ $('#cola').innerHTML='';$('#pegado').value='';msg(`<div>✅ Detalle unido a <b>${esc(o.empresa)}</b>.</div>`)};
+// Marcador
+function codigoMarcador(){
+ const app=location.href.split('#')[0];
+ const src=leerSGVA.toString().replace('__APP__',app.replace(/\\/g,'\\\\').replace(/'/g,"\\'")).replace(/\s*\n\s*/g,' ');
+ return 'javascript:('+src+')()'}
+function iniMarcador(){const c=codigoMarcador();$('#bmk').href=c;
+ $('#copiaBm').onclick=()=>navigator.clipboard.writeText(c).then(()=>toast('Código copiado'),()=>toast('No pude copiar'))}
+iniMarcador();
+// Datos que llegan por el enlace del marcador
+(function(){const h=location.hash;if(!h.startsWith('#sgva='))return;
+ try{const b=decodeURIComponent(h.slice(6));const json=new TextDecoder().decode(Uint8Array.from(atob(b),c=>c.charCodeAt(0)));
+  const r=importarJSON(JSON.parse(json));history.replaceState(null,'',location.pathname+location.search);
+  go('importar');msg(resumenJSON(r))}catch(e){toast('No pude leer los datos del marcador')}})();
+
+// ---------- Formulario manual ----------
+const CAMPOS=['empresa','dep','ciudad','programa','creacion','cierre','vac','aplicados','enc','correo','cel','fijo','dir','perfil','func','notas'];
+function llenar(o){CAMPOS.forEach(k=>{const el=$('#f_'+k);if(el&&o[k]!==undefined&&o[k]!==null)el.value=o[k]})}
+function editar(id){const o=S.ofertas.find(x=>x.id===id);limpiar();$('#f_id').value=id;llenar(o);$('#formTit').textContent='Editando oferta';$('#detForm').open=true;go('importar');$('#detForm').scrollIntoView()}
+function limpiar(){$('#form').reset();$('#f_id').value='';$('#formTit').textContent='Nueva oferta'}
+$('#btnLimpiar').onclick=limpiar;
+$('#form').onsubmit=e=>{e.preventDefault();
+ const o={};CAMPOS.forEach(k=>o[k]=$('#f_'+k).value.trim());
+ o.vac=o.vac===''?'':+o.vac;o.aplicados=o.aplicados===''?'':+o.aplicados;
+ const a=clasTel(o.cel),b=clasTel(o.fijo);
+ o.cel=a.cel||b.cel;o.fijo=b.fijo||a.fijo;o.telExtra=[a.otros,b.otros].filter(Boolean).join(' / ');
+ const id=$('#f_id').value;
+ if(id){Object.assign(S.ofertas.find(x=>x.id===id),o)}
+ else{const dup=S.ofertas.find(x=>norm(x.empresa)===norm(o.empresa)&&norm(x.ciudad)===norm(o.ciudad)&&x.creacion===o.creacion&&x.cierre===o.cierre);
+  if(dup&&!confirm('Ya existe una oferta igual. ¿Guardar de todas formas?'))return;
+  S.ofertas.push({...o,id:uid(),estado:'pendiente',creado:Date.now()})}
+ save();limpiar();renderAll();toast('Oferta guardada');go('cal')};
+
+// ---------- Contactar ----------
+function rell(txt,o){const p=S.perfil||{};
+ return txt.replace(/\{nombre\}/g,p.nombre||'[tu nombre]').replace(/\{programa\}/g,p.programa||'').replace(/\{ficha\}/g,p.ficha||'')
+  .replace(/\{celular\}/g,p.celular||'').replace(/\{link\}/g,p.link||'').replace(/\{empresa\}/g,o?.empresa||'equipo de selección').replace(/\{encargado\}/g,o?.enc||'')}
+const asu=o=>rell(($('#pAsunto')?.value)||S.plantilla.asunto,o),cue=o=>rell(($('#pCuerpo')?.value)||S.plantilla.cuerpo,o);
+function gmail(to,bcc,o,masivo){return 'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to.join(','))+(bcc?'&bcc='+encodeURIComponent(bcc.join(',')):'')+'&su='+encodeURIComponent(asu(masivo?null:o))+'&body='+encodeURIComponent(cue(masivo?null:o))}
+function mailto(to,bcc,o,masivo){return 'mailto:'+to.join(',')+'?'+(bcc?'bcc='+encodeURIComponent(bcc.join(','))+'&':'')+'subject='+encodeURIComponent(asu(masivo?null:o))+'&body='+encodeURIComponent(cue(masivo?null:o))}
+function wa(o){return 'https://wa.me/57'+o.cel+'?text='+encodeURIComponent(cue(o))}
+function renderPost(){
+ $('#pAsunto').value=$('#pAsunto').value||S.plantilla.asunto;$('#pCuerpo').value=$('#pCuerpo').value||S.plantilla.cuerpo;
+ const l=S.ofertas.filter(o=>sel.has(o.id)).sort(ordenar);
+ if(!l.length){$('#postBox').innerHTML='<div class="empty">No hay ofertas seleccionadas. En “Ofertas” marca las casillas y vuelve.</div>';return}
+ const correos=[...new Set(l.map(o=>o.correo).filter(mailOk))],mi=[S.perfil.correo||''].filter(Boolean);
+ $('#postBox').innerHTML=`<h3 style="margin-top:0">${l.length} oferta(s) seleccionada(s)</h3>
+  <p class="meta">${correos.length} correo(s) válido(s) · ${l.filter(o=>!o.cel).length} sin WhatsApp</p>
+  <div class="acts">
+   <a class="s" href="${correos.length?gmail(mi,correos,null,true):'#'}" target="_blank" rel="noopener" style="background:var(--pri);color:#fff;border-color:var(--pri)">Un solo correo a todas (CCO) · Gmail</a>
+   <a class="s" href="${correos.length?mailto(mi,correos,null,true):'#'}">Otra app de correo</a>
+   <button class="s" id="cpCorreos">Copiar correos</button></div>
+  <p class="meta">El envío masivo usa copia oculta (CCO) y saluda al “equipo de selección”. Para mensajes personalizados usa los botones de cada empresa.</p>
+  ${l.map(o=>`<div class="card ${o.estado}" data-id="${o.id}"><b>${esc(o.empresa)}</b> <span class="meta">· ${esc(o.ciudad||'')} · cierra ${fd(o.cierre)} · ${ESTADOS[o.estado]}</span>
+   <div class="acts">${mailOk(o.correo)?`<a class="s" href="${gmail([o.correo],'',o,false)}" target="_blank" rel="noopener">Gmail personalizado</a>`:'<span class="meta">sin correo válido</span>'}
+   ${o.cel?`<a class="s" href="${wa(o)}" target="_blank" rel="noopener">WhatsApp</a>`:'<span class="meta">sin WhatsApp</span>'}
+   <button class="s mk">Marcar postulado</button></div></div>`).join('')}`;
+ $('#cpCorreos').onclick=()=>{navigator.clipboard.writeText(correos.join(', '));toast('Correos copiados')}}
+$('#postBox').onclick=e=>{if(!e.target.classList.contains('mk'))return;
+ const o=S.ofertas.find(x=>x.id===e.target.closest('.card').dataset.id);o.estado='postulado';o.fpost=o.fpost||hoy();save();renderAll();renderPost()};
+let tmr;['#pAsunto','#pCuerpo'].forEach(id=>$(id).addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(renderPost,500)}));
+$('#guardaPlant').onclick=()=>{S.plantilla={asunto:$('#pAsunto').value,cuerpo:$('#pCuerpo').value};save();toast('Plantilla guardada')};
+
+// ---------- Perfil y respaldo ----------
+const PF=['nombre','programa','ficha','celular','correo','link'];
+PF.forEach(k=>{$('#u_'+k).value=S.perfil[k]||''});
+$('#guardaPerfil').onclick=()=>{PF.forEach(k=>S.perfil[k]=$('#u_'+k).value.trim());save();toast('Perfil guardado')};
+function descarga(n,txt,tipo){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:tipo}));a.download=n;a.click()}
+$('#expJson').onclick=()=>descarga('postulaciones-sgva-'+hoy()+'.json',JSON.stringify(S,null,2),'application/json');
+$('#expCsv').onclick=()=>{const cols=['empresa','dep','ciudad','creacion','cierre','vac','aplicados','estado','fpost','enc','correo','cel','fijo','dir','programa','perfil','func','notas'];
+ const q=v=>'"'+String(v??'').replace(/"/g,'""').replace(/\n/g,' ')+'"';
+ descarga('postulaciones-sgva-'+hoy()+'.csv','\ufeff'+cols.join(',')+'\n'+S.ofertas.map(o=>cols.map(c=>q(o[c])).join(',')).join('\n'),'text/csv')};
+$('#impJson').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+ r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.ofertas))throw 0;
+  if(confirm('¿Reemplazar tus datos actuales por el respaldo?')){S=Object.assign(S,d);S.ofertas=S.ofertas.map(o=>esV1(o)?migra(o):o);if(!S.hecho)S.hecho={};save();location.reload()}}catch(x){toast('Archivo no válido')}};r.readAsText(f)};
+$('#borraTodo').onclick=()=>{if(confirm('Esto borra TODAS tus ofertas y tu perfil. ¿Seguro?')){localStorage.removeItem(LS);location.reload()}};
+
+renderAll();
+</script>
+</body>
+</html>
