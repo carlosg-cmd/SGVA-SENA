@@ -147,12 +147,17 @@ a.bm{display:inline-block;background:var(--pri);color:#fff;padding:8px 14px;bord
 <section id="importar">
   <div class="box">
     <h3 style="margin-top:0">🔖 Marcador para el computador (recomendado)</h3>
-    <p class="meta"><b>1)</b> Abre esta app desde su enlace final (GitHub Pages) y muestra la barra de favoritos en Chrome (Ctrl+Mayús+B).<br>
-    <b>2)</b> Arrastra este botón a la barra: <a id="bmk" class="bm" href="#" onclick="return false">Leer SGVA</a><br>
-    <span class="meta">Si no puedes arrastrarlo: toca “Copiar código”, crea un favorito nuevo y pega el código en el campo de la dirección.</span><br>
-    <b>3)</b> En el SGVA entra a “Buscar empresas”, elige departamento y ciudad y pulsa Buscar.<br>
-    <b>4)</b> Toca el favorito “Leer SGVA”. Abre solo cada oferta, pasa las páginas y al final te muestra “Abrir en la app”.</p>
-    <div class="acts"><button class="s" id="copiaBm">Copiar código del marcador</button></div>
+    <p class="meta"><b>Crear el favorito (método seguro, sin arrastrar):</b><br>
+    <b>1)</b> En Chrome muestra la barra de favoritos: Ctrl+Mayús+B.<br>
+    <b>2)</b> Toca “Copiar código del marcador” (aquí abajo).<br>
+    <b>3)</b> Clic derecho en la barra de favoritos → “Añadir página…”. En Nombre escribe <b>Leer SGVA</b>; en URL pega el código (Ctrl+V). Guardar.<br>
+    <b>4)</b> En el SGVA entra a “Buscar empresas”, elige departamento y ciudad y pulsa Buscar.<br>
+    <b>5)</b> Toca el favorito “Leer SGVA”. Abre solo cada oferta, pasa las páginas y al final te muestra “Abrir en la app”.<br>
+    <span class="meta">Si prefieres, también puedes intentar arrastrar este botón a la barra: <a id="bmk" class="bm" href="#" onclick="return false">Leer SGVA</a></span></p>
+    <div class="acts"><button class="b" id="copiaBm">Copiar código del marcador</button></div>
+    <details style="margin-top:10px"><summary>Plan B: sin favoritos (consola de Chrome)</summary>
+     <p class="meta">1) Entra al SGVA y deja la lista de ofertas en pantalla. 2) Pulsa F12 y abre la pestaña “Consola”. 3) Escribe <b>allow pasting</b> y Enter. 4) Toca el botón de abajo, pega en la consola (Ctrl+V) y pulsa Enter.</p>
+     <button class="s" id="copiaCons">Copiar código para la consola</button></details>
   </div>
   <div class="box">
     <h3 style="margin-top:0">Pegar texto o datos del marcador</h3>
@@ -404,7 +409,7 @@ function leerSGVA(){
    +'<a id="sgvaApp" target="_blank" rel="noopener" style="background:#39a900;color:#fff;padding:8px 12px;border-radius:8px;text-decoration:none;display:inline-block" href="'+APP+'#sgva='+encodeURIComponent(b64)+'">Abrir en la app</a> '
    +'<button id="sgvaCopy" style="padding:8px 12px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer">Copiar de nuevo</button> '
    +'<button id="sgvaX" style="padding:8px 12px;border-radius:8px;border:1px solid #999;background:#fff;cursor:pointer">Cerrar</button>'
-   +'<textarea id="sgvaTxt" readonly style="display:none;width:100%;height:80px;margin-top:8px"></textarea>');
+   +'<textarea id="sgvaTxt" readonly rows="4" cols="40" style="display:none;margin-top:8px"></textarea>');
   $('sgvaX').onclick=function(){box.remove()};
   $('sgvaCopy').onclick=function(){var t=$('sgvaTxt');t.value=json;
    try{navigator.clipboard.writeText(json).then(function(){$('sgvaCopy').textContent='¡Copiado!'},function(){t.style.display='block';t.select()})}catch(e){t.style.display='block';t.select()}};
@@ -677,8 +682,12 @@ function codigoMarcador(){
  const app=location.href.split('#')[0];
  const src=leerSGVA.toString().replace('__APP__',app.replace(/\\/g,'\\\\').replace(/'/g,"\\'")).replace(/\s*\n\s*/g,' ');
  return 'javascript:('+src+')()'}
+function copiaTxt(t,ok){
+ const fb=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let r=false;try{r=document.execCommand('copy')}catch(e){}a.remove();toast(r?ok:'No pude copiar; revisa los permisos del navegador')};
+ try{navigator.clipboard.writeText(t).then(()=>toast(ok),fb)}catch(e){fb()}}
 function iniMarcador(){const c=codigoMarcador();$('#bmk').href=c;
- $('#copiaBm').onclick=()=>navigator.clipboard.writeText(c).then(()=>toast('Código copiado'),()=>toast('No pude copiar'))}
+ $('#copiaBm').onclick=()=>copiaTxt(c,'Código copiado. Pégalo en la URL del favorito');
+ $('#copiaCons').onclick=()=>copiaTxt(c.replace(/^javascript:/,''),'Código copiado. Pégalo en la consola')}
 iniMarcador();
 // Datos que llegan por el enlace del marcador
 (function(){const h=location.hash;if(!h.startsWith('#sgva='))return;
