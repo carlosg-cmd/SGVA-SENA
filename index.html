@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Postulaciones SGVA</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#39a900">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+
 <style>
 :root{--bg:#f4f6f8;--card:#fff;--tx:#1c2630;--mut:#64748b;--pri:#39a900;--pri2:#2d8500;--bd:#dde3e9;--warn:#d97706;--bad:#dc2626;--blue:#2563eb;--or:#fc7323}
 @media(prefers-color-scheme:dark){:root{--bg:#10151a;--card:#1a2129;--tx:#e6ebf0;--mut:#94a3b8;--bd:#2a3440}}
@@ -757,6 +764,7 @@ $('#impJson').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new Fi
   if(confirm('¿Reemplazar tus datos actuales por el respaldo?')){S=Object.assign(S,d);S.ofertas=S.ofertas.map(o=>esV1(o)?migra(o):o);if(!S.hecho)S.hecho={};save();location.reload()}}catch(x){toast('Archivo no válido')}};r.readAsText(f)};
 $('#borraTodo').onclick=()=>{if(confirm('Esto borra TODAS tus ofertas y tu perfil. ¿Seguro?')){localStorage.removeItem(LS);location.reload()}};
 
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 renderAll();
 </script>
 </body>
